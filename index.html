@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的練習打卡頁</title>
+</head>
+<body>
+  <main>
+    <h1>我的練習打卡頁</h1>
+    <dl>
+      <dt>我想學</dt>
+      <dd>毛線勾針</dd>
+      <dt>5 週後我要做到</dt>
+      <dd>可以勾一個杯墊</dd>
+    </dl>
+    <button type="button" id="check-in">今天練習完成</button>
+    <p id="practice-date" role="status"></p>
+  </main>
+  <script>
+    const checkInButton = document.getElementById('check-in');
+    const practiceDate = document.getElementById('practice-date');
+    const dateFormat = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
+
+    checkInButton.addEventListener('click', () => {
+      practiceDate.textContent = '練習日期：' + dateFormat.format(new Date());
+    });
+  </script>
+</body>
+</html>
